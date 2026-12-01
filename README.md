@@ -1,0 +1,2 @@
+# DiffProbabilisticRasterization
+可逆的概率光栅化函数，嵌入pytorch实现。
