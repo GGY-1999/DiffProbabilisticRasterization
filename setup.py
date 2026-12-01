@@ -35,7 +35,7 @@ os.path.dirname(os.path.abspath(__file__))
 setup(
     name="diff_prob_rasterize",           # 包名 / Package name
     packages=['diff_prob_rasterize'],     # 包含的 Python 包 / Included Python packages
-    version='1.3.2',                      # 版本号 / Version number
+    version='1.3.3',                      # 版本号 / Version number
     ext_modules=[
         CUDAExtension(
             name="diff_prob_rasterize._C",  # C++ Extension 模块名 / C++ Extension module name

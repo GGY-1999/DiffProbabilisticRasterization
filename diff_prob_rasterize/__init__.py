@@ -30,9 +30,6 @@ import torch.nn.functional as F
 import numpy as np
 from . import _C
 
-import matplotlib.pyplot as plt
-import kornia
-
 
 # ============================================================
 # 全局常量 / Global Constants
@@ -88,14 +85,14 @@ class ProbabilisticRasterize(torch.autograd.Function):
     @staticmethod
     def forward(
         ctx,
-        points_sample1: torch.Tensor,             # 相机空间采样点 (B, N, S, 3)
-        prob_weight_points_sample: torch.Tensor,  # 重要性权重 (B, N, S)
-        color_points: torch.Tensor,               # 逐采样颜色 (B, N, S, 3)
-        triangles: torch.Tensor,                  # 三角形顶点索引 (T, 3)
-        fx: float, fy: float, cx: float, cy: float,  # 相机内参
-        w: int, h: int,                           # 图像宽高
-        bg_color: torch.Tensor = None,            # 背景颜色
-        debug: bool = False,                      # 调试标志
+        points_sample1: torch.Tensor,             # 相机空间采样点 (B, N, S, 3) / Camera-space sample points
+        prob_weight_points_sample: torch.Tensor,  # 重要性权重 (B, N, S) / Importance weights (B, N, S)
+        color_points: torch.Tensor,               # 逐采样颜色 (B, N, S, 3) / Per-sample colors (B, N, S, 3)
+        triangles: torch.Tensor,                  # 三角形顶点索引 (T, 3) / Triangle vertex indices (T, 3)
+        fx: float, fy: float, cx: float, cy: float,  # 相机内参 / Camera intrinsics
+        w: int, h: int,                           # 图像宽高 / Image width and height
+        bg_color: torch.Tensor = None,            # 背景颜色 / Background color
+        debug: bool = False,                      # 调试标志 / Debug flag
     ):
         # ============================================================
         # Phase 1: 数据准备 / Data Preparation
