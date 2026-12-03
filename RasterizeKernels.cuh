@@ -46,9 +46,6 @@
 #include <cuda.h>
 #include "cuda_runtime.h"
 
-#include <cuda/std/functional>
-#include <cuda/std/tuple>
-
 // ============================================================
 // 瓦片与线程块配置常量 / Tile and Thread Block Configuration
 // ============================================================

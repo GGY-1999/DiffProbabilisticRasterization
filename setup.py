@@ -14,7 +14,6 @@
 
 编译参数 / Build Arguments:
   - -O3: 最高级别优化 / Maximum optimization level
-  - -std=c++17: 使用 C++17 标准 / Use C++17 standard
   - --expt-extended-lambda: 启用扩展 lambda 表达式 / Enable extended lambda expressions
   - --use_fast_math: 启用快速数学运算（牺牲精度换性能）/ Enable fast math (trade precision for performance)
   - -lineinfo: 保留行号信息（用于调试）/ Preserve line info (for debugging)
@@ -27,10 +26,13 @@
 
 from setuptools import setup
 from torch.utils.cpp_extension import CUDAExtension, BuildExtension
-import os
+import sys
 
-# 获取当前脚本所在目录的绝对路径 / Get absolute path of current script directory
-os.path.dirname(os.path.abspath(__file__))
+# Windows 额外 nvcc 参数：规避 MSVC 的 C2872 与 C1189 / Extra nvcc flags: workaround MSVC C2872 & C1189
+nvcc_extra_flags = [
+    "-DUSE_CUDA",
+    "-Xcompiler", "/Zc:preprocessor",
+] if sys.platform == "win32" else []
 
 setup(
     name="diff_prob_rasterize",           # 包名 / Package name
@@ -47,11 +49,10 @@ setup(
             extra_compile_args={
                 "nvcc": [
                     "-O3",                      # 最高级别优化 / Maximum optimization
-                    "-std=c++17",               # C++17 标准 / C++17 standard
                     "--expt-extended-lambda",   # 扩展 lambda 支持 / Extended lambda support
                     "--use_fast_math",           # 快速数学运算 / Fast math operations
                     "-lineinfo"                 # 调试行号信息 / Debug line info
-                ]
+                ] + nvcc_extra_flags
             }
         )
     ],

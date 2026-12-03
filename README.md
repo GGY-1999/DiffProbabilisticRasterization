@@ -1,8 +1,8 @@
 # DiffProbabilisticRasterization
 
-Differentiable probabilistic rasterization for PyTorch, implemented as a CUDA extension.
-
 This package is the rendering backend of **Probabilistic Mesh Estimation (PME)**. Given camera-space sample points, per-sample colors, per-sample importance weights and a triangle mesh, it rasterizes every geometric sample with hard edges, and returns the probability-weighted average image and depth together with the gradients needed to optimize the vertex distributions.
+
+Available on [GitHub](https://github.com/GGY-1999/DiffProbabilisticRasterization) and [GitCode](https://gitcode.com/ggy__/DiffProbabilisticRasterization).
 
 **English** | [简体中文](README_zh.md)
 
@@ -113,8 +113,7 @@ If you use this package, please cite the PME paper:
                   Bai, RunZe and Liu, Zhonghua and Zhu, Guanzhen},
   year         = {2026},
   publisher    = {Zenodo},
-  version      = {V1},
-  doi          = {10.5281/zenodo.24372070},
-  url          = {https://doi.org/10.5281/zenodo.24372070}
+  doi          = {10.5281/zenodo.24372069},
+  url          = {https://doi.org/10.5281/zenodo.24372069}
 }
 ```

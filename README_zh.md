@@ -1,8 +1,8 @@
 # DiffProbabilisticRasterization
 
-基于 PyTorch 的可微概率光栅化，以 CUDA 扩展实现。
-
 本包是 **Probabilistic Mesh Estimation（PME）** 的渲染后端。给定相机空间采样点、逐采样颜色、逐采样重要性权重和三角网格，它把每个几何样本以硬边方式光栅化，返回按概率加权的期望图像与深度，以及优化顶点分布所需的梯度。
+
+代码同时托管在 [GitHub](https://github.com/GGY-1999/DiffProbabilisticRasterization) 和 [GitCode](https://gitcode.com/ggy__/DiffProbabilisticRasterization)。
 
 [English](README.md) | **简体中文**
 
@@ -113,8 +113,7 @@ MIT 许可证，见 [LICENSE](LICENSE)。版权所有 (c) 2026 Guangyan Guo。
                   Bai, RunZe and Liu, Zhonghua and Zhu, Guanzhen},
   year         = {2026},
   publisher    = {Zenodo},
-  version      = {V1},
-  doi          = {10.5281/zenodo.24372070},
-  url          = {https://doi.org/10.5281/zenodo.24372070}
+  doi          = {10.5281/zenodo.24372069},
+  url          = {https://doi.org/10.5281/zenodo.24372069}
 }
 ```
